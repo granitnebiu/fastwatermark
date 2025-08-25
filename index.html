@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <!-- Primary SEO -->
+      <title>
+         Batch Logo & Text Watermarker · Crop · Live Full-Size Preview
+      </title>
+      <meta
+         name="description"
+         content="Add a logo and text watermark to unlimited photos in your browser. Crop by pixels, set opacity, position, and download as ZIP or individual JPGs. Live full-size preview. No upload to server."
+      />
+      <meta
+         name="keywords"
+         content="watermark, bulk watermark, add logo to photos, text watermark, crop image, batch image processing, client-side watermark"
+      />
+      <link rel="canonical" href="https://YOUR-DOMAIN.com/" />
+
+      <!-- Open Graph / Facebook -->
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content="https://YOUR-DOMAIN.com/" />
+      <meta
+         property="og:title"
+         content="Batch Logo & Text Watermarker — Fast, Private, Client-Side"
+      />
+      <meta
+         property="og:description"
+         content="Watermark unlimited photos with logo and text. Full-size live preview, pixel crop, ZIP download. Runs entirely in your browser."
+      />
+      <meta
+         property="og:image"
+         content="https://YOUR-DOMAIN.com/og-image.jpg"
+      />
+      <meta property="og:site_name" content="YOUR BRAND" />
+
+      <!-- Twitter Cards -->
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta
+         name="twitter:title"
+         content="Batch Logo & Text Watermarker — Fast, Private, Client-Side"
+      />
+      <meta
+         name="twitter:description"
+         content="Watermark unlimited photos with logo & text, crop by px, preview full-size, download ZIP. 100% in-browser."
+      />
+      <meta
+         name="twitter:image"
+         content="https://YOUR-DOMAIN.com/og-image.jpg"
+      />
+      <meta name="twitter:site" content="@yourhandle" />
+
+      <!-- PWA / Icons -->
+      <link rel="icon" href="/favicon.ico" sizes="any" />
+      <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+      <link rel="manifest" href="/manifest.webmanifest" />
+      <meta name="theme-color" content="#0b0c10" />
+
+      <!-- Preconnect (faster CDN for JSZip/FileSaver when needed) -->
+      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+      <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+      <link rel="preconnect" href="https://unpkg.com" crossorigin />
+
+      <!-- Structured Data: WebApplication -->
+      <script type="application/ld+json">
+         {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "Batch Logo & Text Watermarker",
+            "url": "https://YOUR-DOMAIN.com/",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web",
+            "description": "Add logo and text watermarks to unlimited photos, crop in pixels, live full-size preview, ZIP download. 100% client-side.",
+            "image": "https://YOUR-DOMAIN.com/og-image.jpg",
+            "creator": {
+               "@type": "Organization",
+               "name": "YOUR BRAND",
+               "url": "https://YOUR-DOMAIN.com/"
+            },
+            "offers": {
+               "@type": "Offer",
+               "price": "0",
+               "priceCurrency": "USD"
+            },
+            "featureList": [
+               "Logo + text watermark together",
+               "Independent positions, margins, opacity",
+               "Pixel crop: top/right/bottom/left",
+               "Full-size live preview",
+               "ZIP / individual JPG downloads",
+               "Runs offline/client-side"
+            ]
+         }
+      </script>
+
+      <!-- Styles -->
+      <link rel="stylesheet" href="style.css" />
+   </head>
+   <body>
+      <header class="wrap">
+         <h1>Batch Logo & Text Watermarker</h1>
+         <span class="pill">Unlimited (browser RAM decides)</span>
+         <span class="pill">ZIP + JPG output</span>
+      </header>
+
+      <main class="wrap">
+         <!-- === upload + logo === -->
+         <div class="row">
+            <section class="panel">
+               <h3>1) Upload photos</h3>
+               <label for="photos">Pick as many as you want</label>
+               <input id="photos" type="file" accept="image/*" multiple />
+               <div class="hint">
+                  Supported: JPG, PNG, WebP, AVIF (if supported), GIF (first
+                  frame). HEIC/HEIF usually not supported.
+               </div>
+            </section>
+
+            <section class="panel">
+               <h3>2) Logo file</h3>
+               <label for="logo"
+                  >Choose logo (PNG with transparency is recommended)</label
+               >
+               <input id="logo" type="file" accept="image/*" />
+               <div class="controls-4">
+                  <div>
+                     <label for="logoPosition">Logo position</label>
+                     <select id="logoPosition">
+                        <option value="br">Bottom-Right</option>
+                        <option value="bl">Bottom-Left</option>
+                        <option value="tr">Top-Right</option>
+                        <option value="tl">Top-Left</option>
+                        <option value="c">Center</option>
+                     </select>
+                  </div>
+                  <div>
+                     <label for="logoScale">Logo size (% of image width)</label>
+                     <input
+                        id="logoScale"
+                        type="range"
+                        min="5"
+                        max="40"
+                        value="18"
+                     />
+                  </div>
+                  <div>
+                     <label for="logoOpacity">Logo opacity</label>
+                     <input
+                        id="logoOpacity"
+                        type="range"
+                        min="20"
+                        max="100"
+                        value="100"
+                     />
+                  </div>
+                  <div>
+                     <label for="logoMargin">Logo margin (px)</label>
+                     <input
+                        id="logoMargin"
+                        type="number"
+                        min="0"
+                        max="400"
+                        value="24"
+                     />
+                  </div>
+               </div>
+            </section>
+         </div>
+
+         <!-- === text watermark === -->
+         <section class="panel">
+            <h3>3) Text watermark</h3>
+            <div class="controls-4">
+               <div>
+                  <label for="wmText">Text</label>
+                  <input
+                     id="wmText"
+                     type="text"
+                     placeholder="e.g. © YourBrand"
+                  />
+               </div>
+               <div>
+                  <label for="wmSize">Font size (px)</label>
+                  <input
+                     id="wmSize"
+                     type="number"
+                     min="8"
+                     max="400"
+                     value="48"
+                  />
+               </div>
+               <div>
+                  <label for="wmColor">Text color</label>
+                  <input id="wmColor" type="color" value="#FFFFFF" />
+               </div>
+               <div>
+                  <label for="textPosition">Text position</label>
+                  <select id="textPosition">
+                     <option value="br">Bottom-Right</option>
+                     <option value="bl">Bottom-Left</option>
+                     <option value="tr">Top-Right</option>
+                     <option value="tl">Top-Left</option>
+                     <option value="c">Center</option>
+                  </select>
+               </div>
+            </div>
+            <div class="controls-4">
+               <div>
+                  <label for="textOpacity">Text opacity</label>
+                  <input
+                     id="textOpacity"
+                     type="range"
+                     min="20"
+                     max="100"
+                     value="100"
+                  />
+               </div>
+               <div>
+                  <label for="textMargin">Text margin (px)</label>
+                  <input
+                     id="textMargin"
+                     type="number"
+                     min="0"
+                     max="400"
+                     value="24"
+                  />
+               </div>
+               <div>
+                  <label for="strokeToggle">Text outline</label>
+                  <select id="strokeToggle">
+                     <option value="on" selected>On</option>
+                     <option value="off">Off</option>
+                  </select>
+               </div>
+               <div>
+                  <label for="strokeAlpha">Outline strength</label>
+                  <input
+                     id="strokeAlpha"
+                     type="range"
+                     min="0"
+                     max="100"
+                     value="35"
+                  />
+               </div>
+            </div>
+         </section>
+
+         <!-- === crop === -->
+         <section class="panel">
+            <h3>4) Crop</h3>
+            <div class="controls-4">
+               <div>
+                  <label for="cropTop">Crop Top (px)</label
+                  ><input id="cropTop" type="number" min="0" value="0" />
+               </div>
+               <div>
+                  <label for="cropRight">Crop Right (px)</label
+                  ><input id="cropRight" type="number" min="0" value="0" />
+               </div>
+               <div>
+                  <label for="cropBottom">Crop Bottom (px)</label
+                  ><input id="cropBottom" type="number" min="0" value="0" />
+               </div>
+               <div>
+                  <label for="cropLeft">Crop Left (px)</label
+                  ><input id="cropLeft" type="number" min="0" value="0" />
+               </div>
+            </div>
+         </section>
+
+         <!-- === output === -->
+         <section class="panel">
+            <h3>5) Output</h3>
+            <div class="controls">
+               <div>
+                  <label for="dlMode">Download mode</label>
+                  <select id="dlMode">
+                     <option value="auto">Auto (ZIP if available)</option>
+                     <option value="zip">ZIP</option>
+                     <option value="files">Individual files</option>
+                  </select>
+               </div>
+               <div>
+                  <label for="jpgQ">JPG quality (0.5–1.0)</label>
+                  <input
+                     id="jpgQ"
+                     type="number"
+                     step="0.01"
+                     min="0.5"
+                     max="1"
+                     value="0.92"
+                  />
+               </div>
+            </div>
+            <div class="actions">
+               <button id="refreshBtn" type="button">Refresh Preview</button>
+               <button id="processBtn">Download (from preview)</button>
+               <button id="clearBtn" type="button">Clear</button>
+               <span class="muted" id="countInfo">0 files selected</span>
+            </div>
+            <div class="progress"><span id="bar"></span></div>
+            <div id="status" class="muted"></div>
+         </section>
+
+         <!-- === previews === -->
+         <section class="panel">
+            <h3>Watermarked preview (Full Size)</h3>
+            <div id="wmPreview" class="grid"></div>
+            <div class="hint">
+               Click an image card to open full-screen modal preview.
+            </div>
+         </section>
+
+         <section class="panel">
+            <h3>Errors / Log</h3>
+            <div id="errorBox" class="mono"></div>
+         </section>
+         <section class="panel">
+            <h3>Diagnostics / Self-Test</h3>
+            <div class="actions">
+               <button id="selfTestBtn" type="button">Run Self-Test</button>
+               <span class="muted" id="depsStatus"
+                  >JSZip/FileSaver: checking…</span
+               >
+            </div>
+            <div id="testLog" class="hint"></div>
+         </section>
+      </main>
+
+      <!-- Modal full-screen preview -->
+      <div id="wmModal" class="wm-modal" aria-hidden="true">
+         <div class="wm-modal__backdrop"></div>
+         <div class="wm-modal__dialog">
+            <div class="wm-modal__toolbar">
+               <div class="wm-modal__title">Watermarked Preview</div>
+               <div class="wm-modal__spacer"></div>
+               <button class="wm-btn" id="wmPrev">◀</button>
+               <button class="wm-btn" id="wmNext">▶</button>
+               <button class="wm-btn" id="wmDownload">⤓</button>
+               <button class="wm-btn" id="wmClose">✕</button>
+            </div>
+            <div class="wm-modal__content">
+               <img id="wmModalImg" alt="Preview" />
+            </div>
+         </div>
+      </div>
+
+      <script defer src="app.js"></script>
+   </body>
+</html>
